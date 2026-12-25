@@ -1,0 +1,301 @@
+{
+  "_comment": "Everything the agent knows about you. Edit this file as things change - nothing else needs touching.",
+  "profile": {
+    "currentTitle": "Associate Software Engineer",
+    "yearsExperience": 1,
+    "name": "Job Agent"
+  },
+  "_skillsComment": "This IS the scoring engine. A job description is searched for these words; weight decides how much each match counts. Raise a weight to chase those roles harder.",
+  "skills": {
+    "core": {
+      "weight": 10,
+      "terms": [
+        "java",
+        "spring boot",
+        "spring webflux",
+        "springboot",
+        "spring",
+        "hibernate",
+        "jpa",
+        "webflux",
+        "reactive"
+      ]
+    },
+    "backend": {
+      "weight": 7,
+      "terms": [
+        "node.js",
+        "nodejs",
+        "express",
+        "django",
+        "flask",
+        "rest api",
+        "restful",
+        "graphql",
+        "grpc",
+        "microservice",
+        "microservices",
+        "api design",
+        "backend"
+      ]
+    },
+    "data": {
+      "weight": 6,
+      "terms": [
+        "postgresql",
+        "postgres",
+        "mysql",
+        "mongodb",
+        "redis",
+        "kafka",
+        "rabbitmq",
+        "sql",
+        "nosql",
+        "pgvector",
+        "message queue"
+      ]
+    },
+    "infra": {
+      "weight": 6,
+      "terms": [
+        "aws",
+        "docker",
+        "kubernetes",
+        "k8s",
+        "helm",
+        "terraform",
+        "jenkins",
+        "github actions",
+        "linux",
+        "ci/cd",
+        "cicd",
+        "containers"
+      ]
+    },
+    "observability": {
+      "weight": 5,
+      "terms": [
+        "prometheus",
+        "grafana",
+        "loki",
+        "tempo",
+        "micrometer",
+        "opentelemetry",
+        "observability",
+        "monitoring",
+        "distributed tracing",
+        "slo",
+        "sre"
+      ]
+    },
+    "testing": {
+      "weight": 4,
+      "terms": [
+        "junit",
+        "testcontainers",
+        "k6",
+        "sonarcloud",
+        "sonarqube",
+        "load testing",
+        "integration test",
+        "unit test",
+        "performance testing"
+      ]
+    },
+    "secondary": {
+      "weight": 3,
+      "terms": [
+        "typescript",
+        "javascript",
+        "python",
+        "react",
+        "react.js",
+        "html",
+        "css",
+        "oop",
+        "system design",
+        "hld",
+        "lld",
+        "multi-tenant",
+        "multitenant",
+        "jwt",
+        "rbac"
+      ]
+    }
+  },
+  "_targetComment": "Role families worth surfacing. Your Prometheus/Grafana/k6/Helm depth is unusual at 1 year, so platform and SRE roles are in scope, not just backend.",
+  "targetRoles": [
+    "backend engineer",
+    "backend developer",
+    "software engineer",
+    "software developer",
+    "java developer",
+    "java engineer",
+    "platform engineer",
+    "sre",
+    "site reliability",
+    "devops engineer",
+    "api engineer",
+    "full stack",
+    "fullstack",
+    "cloud engineer",
+    "associate software engineer",
+    "sde",
+    "member of technical staff",
+    "infrastructure engineer"
+  ],
+  "_excludeComment": "Titles containing these are dropped. The 'engineer' false positives bit us in the first run - Sales Engineer and IT Engineer were passing the filter.",
+  "excludeTitles": [
+    "sales",
+    "account executive",
+    "account manager",
+    "business development",
+    "presales",
+    "pre-sales",
+    "solution engineer",
+    "solutions engineer",
+    "solution architect",
+    "customer success",
+    "customer support",
+    "technical support",
+    "support engineer",
+    "field engineer",
+    "forward deployed",
+    "technical account",
+    "implementation",
+    "it engineer",
+    "it support",
+    "helpdesk",
+    "desktop",
+    "network engineer",
+    "recruiter",
+    "recruiting",
+    "talent acquisition",
+    "human resources",
+    "marketing",
+    "content",
+    "designer",
+    "ux",
+    "ui designer",
+    "product manager",
+    "program manager",
+    "project manager",
+    "scrum master",
+    "business analyst",
+    "data scientist",
+    "machine learning scientist",
+    "research scientist",
+    "intern",
+    "internship",
+    "apprentice",
+    "co-op",
+    "contract",
+    "manager",
+    "director",
+    "head of",
+    "vice president",
+    "chief",
+    "principal",
+    "architect",
+    "technical services",
+    "professional services",
+    "services engineer",
+    "service engineer",
+    "enterprise support",
+    "partner engineer",
+    "developer advocate",
+    "developer relations",
+    "sales engineer",
+    "consultant",
+    "consulting",
+    "trainer",
+    "instructor",
+    "qa manual"
+  ],
+  "_seniorityComment": "At 1 year, Senior/Staff/Lead/SDE-2 are out of reach. 'stretch' titles are kept but flagged, not dropped - sometimes the description asks for less than the title suggests.",
+  "seniority": {
+    "reject": [
+      "senior",
+      "sr.",
+      "staff",
+      "lead ",
+      "principal",
+      "architect",
+      "manager",
+      "director",
+      "head of",
+      "vp ",
+      "sde 3",
+      "sde-3",
+      "sde iii",
+      "engineer iii",
+      "engineer 3",
+      "sde 2",
+      "sde-2",
+      "sde ii",
+      "engineer ii",
+      "engineer 2",
+      " iii",
+      " iv"
+    ],
+    "stretch": [
+      "sde 1",
+      "sde-1",
+      "engineer i",
+      "software engineer 1",
+      "engineer 1"
+    ],
+    "maxYearsDemanded": 4
+  },
+  "locations": {
+    "mode": "anywhere-in-india-plus-remote",
+    "india": [
+      "chennai",
+      "bangalore",
+      "bengaluru",
+      "hyderabad",
+      "mumbai",
+      "pune",
+      "gurgaon",
+      "gurugram",
+      "noida",
+      "delhi",
+      "kolkata",
+      "ahmedabad",
+      "coimbatore",
+      "trivandrum",
+      "kochi",
+      "indore",
+      "jaipur",
+      "india"
+    ],
+    "preferredOrder": [
+      "chennai",
+      "bangalore",
+      "bengaluru",
+      "hyderabad",
+      "mumbai"
+    ],
+    "allowRemote": true,
+    "remoteTerms": [
+      "remote",
+      "work from home",
+      "anywhere",
+      "distributed",
+      "wfh"
+    ]
+  },
+  "ai": {
+    "_comment": "Scoring runs on plain text matching - no API, no key, no cost, no limits. Switch provider to gemini or groq only if you later want AI-written cover letters.",
+    "provider": "none",
+    "geminiKey": "",
+    "groqKey": ""
+  },
+  "answers": {
+    "_comment": "Personal answers are not committed. Local config.json holds them."
+  },
+  "page": {
+    "_comment": "How many jobs per page in today.html.",
+    "perPage": 25
+  }
+}

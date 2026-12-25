@@ -1,0 +1,5 @@
+# Personal details stay on your machine. CI uses config.ci.json instead.
+config.json
+data/
+today.html
+node_modules/

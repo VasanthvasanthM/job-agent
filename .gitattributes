@@ -1,0 +1,5 @@
+# Line endings must not depend on which machine committed. The workflow runs
+# bash on ubuntu, so those files need LF; run.cmd is Windows and needs CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf

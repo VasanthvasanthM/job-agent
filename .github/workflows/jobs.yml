@@ -1,0 +1,78 @@
+name: Daily job hunt
+
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 02:30 UTC = 08:00 IST, every day
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Collect jobs
+        run: node ingest.js
+
+      - name: Filter and score
+        run: node match.js
+
+      - name: Build page
+        run: node build.js
+
+      # A workflow that silently did nothing still reports success. These
+      # checks make an empty or broken run fail loudly instead.
+      - name: Verify the run actually produced something
+        run: |
+          test -f data/raw-jobs.json || { echo "::error::no raw-jobs.json"; exit 1; }
+          test -f today.html        || { echo "::error::no today.html"; exit 1; }
+          RAW=$(node -p "require('./data/raw-jobs.json').length")
+          HIT=$(node -p "require('./data/matches.json').length")
+          CARDS=$(grep -c '<article class="job"' today.html || true)
+          echo "collected=$RAW matches=$HIT cards=$CARDS"
+          [ "$RAW"   -gt 500 ] || { echo "::error::only $RAW postings collected - sources may be broken"; exit 1; }
+          [ "$HIT"   -gt 0   ] || { echo "::error::zero matches - filters may be too strict"; exit 1; }
+          [ "$CARDS" -eq "$HIT" ] || { echo "::error::page has $CARDS cards but $HIT matches"; exit 1; }
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp today.html _site/index.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      # Keeps the raw data downloadable from the run, even on a private repo
+      # where Pages is unavailable.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: job-list
+          path: |
+            today.html
+            data/matches.json
+          retention-days: 14
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
